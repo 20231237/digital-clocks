@@ -1,0 +1,62 @@
+#include <iostream>
+#include <limits>
+using namespace std;
+
+// Function to check if a number is prime
+bool IsPrime(int num) {
+    // Numbers less than or equal to 1 are not prime
+    if (num <= 1) {
+        return false;
+    }
+    // 2 is the only even prime number
+    if (num == 2) {
+        return true;
+    }
+    // Other even numbers are not prime
+    if (num % 2 == 0) {
+        return false;
+    }
+    // Check divisibility for odd numbers starting from 3 up to the square root of num
+    for (int i = 3; i * i <= num; i += 2) {
+        if (num % i == 0) {
+            return false;
+        }
+    }
+    // If no divisors found, the number is prime
+    return true;
+}
+
+int main() {
+    int num;
+    bool validInput = false;
+
+    // Loop until the user enters a valid integer
+    while (!validInput) {
+        cout << "Enter an integer: ";
+        cin >> num;
+
+        // Check if the input is valid
+        if (cin.fail()) {
+            // Clear error flags
+            cin.clear();
+            // Ignore the incorrect input
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            // Prompt the user to enter a valid integer
+            cout << "Error: Please enter a valid integer." << endl;
+        } else {
+            // Input is valid, exit the loop
+            validInput = true;
+        }
+    }
+
+    // Check if the number is prime and display the result
+    if (IsPrime(num)) {
+        cout << num << " is a prime number." << endl;
+        cout << "true" << endl;
+    } else {
+        cout << num << " is not a prime number." << endl;
+        cout << "false" << endl;
+    }
+
+    return 0;
+}

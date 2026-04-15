@@ -1,0 +1,115 @@
+#include <iostream>
+#include <iomanip>
+#include <cstring>
+
+using namespace std;
+
+// Function to convert elapsed seconds to a time string
+void DigitalClockIntToStr(int seconds, char time[11]) {
+    if (seconds < 0 || seconds >= 86400) {
+        strcpy(time, "invalid");
+        return;
+    }
+
+    int hours = (seconds / 3600) % 24;
+    int minutes = (seconds % 3600) / 60;
+    int sec = seconds % 60;
+
+    // Adjust for 12-hour format and AM/PM
+    bool isPM = hours >= 12;
+    if (hours == 0) {
+        hours = 12;  // Midnight
+    } else if (hours > 12) {
+        hours -= 12;  // Convert to 12-hour format
+    } else if (hours == 12) {
+        isPM = true;  // Noon
+    }
+
+    // Format the time string
+    sprintf(time, "%02d:%02d:%02d%s", hours, minutes, sec, isPM ? "pm" : "am");
+}
+
+// Function to convert time to elapsed seconds from midnight
+int TimeToSeconds(int hours, int minutes, int seconds, bool isPM) {
+    if (isPM && hours != 12) {
+        hours += 12;
+    } else if (!isPM && hours == 12) {
+        hours = 0;
+    }
+    return hours * 3600 + minutes * 60 + seconds;
+}
+
+// Function to add minutes to the current time
+void AddMinutes(int& seconds, int minutes) {
+    seconds += minutes * 60;
+    if (seconds >= 86400) {
+        seconds %= 86400;
+    }
+}
+
+// Function to subtract minutes from the current time
+void SubtractMinutes(int& seconds, int minutes) {
+    seconds -= minutes * 60;
+    if (seconds < 0) {
+        seconds += 86400;  // Wrap around if negative
+    }
+}
+
+// Main function
+int main() {
+    int currentTime = TimeToSeconds(11, 58, 0, true);  // Default time: 11:58:00pm
+    char timeString[11];
+
+    while (true) {
+        cout << "Welcome to the Digital Clock Program!\n";
+        cout << "Please choose an option:\n";
+        cout << "1. Add minutes\n";
+        cout << "2. Subtract minutes\n";
+        cout << "3. Convert elapsed seconds to time string\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        int choice;
+        cin >> choice;
+
+        if (choice == 4) {
+            cout << "Exiting the program. Goodbye!\n";
+            break;
+        }
+
+        switch (choice) {
+            case 1: {
+                int minutes;
+                cout << "Enter minutes to add: ";
+                cin >> minutes;
+                AddMinutes(currentTime, minutes);
+                DigitalClockIntToStr(currentTime, timeString);
+                cout << "New time: " << timeString << endl;
+                break;
+            }
+            case 2: {
+                int minutes;
+                cout << "Enter minutes to subtract: ";
+                cin >> minutes;
+                SubtractMinutes(currentTime, minutes);
+                DigitalClockIntToStr(currentTime, timeString);
+                cout << "New time: " << timeString << endl;
+                break;
+            }
+            case 3: {
+                int elapsedSeconds;
+                cout << "Enter elapsed seconds from midnight: ";
+                cin >> elapsedSeconds;
+                DigitalClockIntToStr(elapsedSeconds, timeString);
+                cout << "Converted time: " << timeString << endl;
+                if (strcmp(timeString, "invalid") != 0) {
+                    currentTime = elapsedSeconds;
+                }
+                break;
+            }
+            default:
+                cout << "Invalid choice. Please try again.\n";
+        }
+    }
+
+    return 0;
+}

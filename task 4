@@ -1,0 +1,88 @@
+#include <iostream>
+#include <limits>
+using namespace std;
+
+// Function to find the maximum value in the array and check if it is prime
+bool IsMaxPrime(int sequence[], int length) {
+    // Find the maximum value in the array
+    int max = sequence[0];
+    for (int i = 1; i < length; i++) {
+        if (sequence[i] > max) {
+            max = sequence[i];
+        }
+    }
+
+    // Print the maximum value
+    cout << "The maximum value in the sequence is: " << max << endl;
+
+    // Check if the maximum value is a prime number
+    if (max <= 1) {
+        return false; // Numbers less than or equal to 1 are not prime
+    }
+    if (max == 2) {
+        return true; // 2 is the only even prime number
+    }
+    if (max % 2 == 0) {
+        return false; // Other even numbers are not prime
+    }
+    // Check divisibility for odd numbers up to the square root of max
+    for (int i = 3; i * i <= max; i += 2) {
+        if (max % i == 0) {
+            return false; // If divisible by any odd number, it is not prime
+        }
+    }
+    return true; // If no divisors found, max is prime
+}
+
+int main() {
+    int length;
+
+    // Prompt the user to enter the number of elements
+    cout << "Please enter the number of elements: ";
+    while (true) {
+        cin >> length;
+
+        // Validate input (positive integer required)
+        if (cin.fail() || length <= 0) {
+            cin.clear(); // Clear the error flag
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Ignore invalid input
+            cout << "Error: Please enter a positive integer for the number of elements: ";
+        } else {
+            break; // Exit loop if input is valid
+        }
+    }
+
+    // Dynamically allocate an array of the specified length
+    int* sequence = new int[length];
+
+    // Prompt the user to enter the elements of the array
+    cout << "Please enter the elements of the array: " << endl;
+    for (int i = 0; i < length; i++) {
+        while (true) {
+            cin >> sequence[i];
+
+            // Validate input (integer required)
+            if (cin.fail()) {
+                cin.clear(); // Clear the error flag
+                cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Ignore invalid input
+                cout << "Error: Please enter an integer for element " << i + 1 << ": ";
+            } else {
+                break; // Exit loop if input is valid
+            }
+        }
+    }
+
+    // Check if the maximum value in the array is prime and display the result
+    if (IsMaxPrime(sequence, length)) {
+        cout << "The maximum value in the sequence is a prime number." << endl;
+        cout << "true" << endl;
+    } else {
+        cout << "The maximum value in the sequence is not a prime number." << endl;
+        cout << "false" << endl;
+    }
+
+    // Free the dynamically allocated memory
+    delete[] sequence;
+
+    return 0;
+}
